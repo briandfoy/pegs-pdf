@@ -80,3 +80,4 @@ t/\d
 ^AGENTS\.md
 ^CLAUDE\.md
 ^\.claude
+^plans/
