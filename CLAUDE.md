@@ -46,3 +46,7 @@ This file is for working in the repo. It isn't distributed;
 * `Makefile.PL` overrides `ExtUtils::MM_Any::libscan` on purpose, to stop
   the warning about `README.pod`. `INSTALL.SKIP` keeps that file from
   being installed.
+
+## Git
+
+* Claude may commit to git in this repo when a person asks it to.
