@@ -99,6 +99,7 @@ sub make_reference {
 			max( 50,
 				( $scalar_width + 2 * $pdf->x_padding ) / 2
 				+ $pdf->pointy_width
+				+ $pdf->x_padding
 				+ $pdf->arrowhead_length
 				)
 			)->x,
