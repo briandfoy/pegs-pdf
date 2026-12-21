@@ -10,7 +10,7 @@ no warnings;
 use subs qw();
 use vars qw($VERSION);
 
-$VERSION = '0.103';
+$VERSION = '0.104';
 
 =encoding utf8
 
