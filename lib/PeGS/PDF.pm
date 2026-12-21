@@ -463,7 +463,7 @@ sub make_list {
 
 	$pdf->{refs}{ "$array" } = XYPoint->new(
 		$bottom_left_x,
-		$bottom_left_y + $pdf->box_height / 2
+		$bottom_left_y + $pdf->black_bar_height / 2
 		);
 
 	my $count = 0;

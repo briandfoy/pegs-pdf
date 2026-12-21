@@ -28,7 +28,28 @@ subtest 'array of arrays does not overlap' => sub {
 		or diag( map { "overlap: @{$_->[0]} and @{$_->[1]}\n" } @overlaps );
 	};
 
+subtest 'second reference points at the first drawing' => sub {
+	my $pdf = $class->new( { file => 'not_written.pdf', x => 4 * 72, y => 4 * 72 } );
+
+	my $shared = [ qw(p q r) ];
+	$pdf->make_reference( '$data', [ $shared, [ qw(s t) ], $shared ], 10, 270 );
+
+	# the reference's arrow, then one for each element of the outer array
+	my @tips = arrow_tips( $pdf->{stream} );
+	is( scalar @tips, 4, 'drew four arrows' );
+	is( "@{$tips[3]}", "@{$tips[1]}", 'both arrows to $shared end at the same point' );
+	};
+
 done_testing();
+
+sub arrow_tips ( $stream ) {
+	my $n = qr/-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?/;
+	my @tips;
+	while( $stream =~ m/^($n) ($n) m\n$n $n l\n$n $n l\nh\nf$/mg ) {
+		push @tips, [ $1, $2 ];
+		}
+	@tips;
+	}
 
 sub stroked_boxes ( $stream ) {
 	my $n = qr/-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?/;
