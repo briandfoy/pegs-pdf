@@ -96,7 +96,11 @@ sub make_reference {
 
 	my $target = $pdf->{refs}{"$value"} // XYPoint->new(
 	    $arrow_start->clone->add_x(
-			max( 50, $pdf->arrow_length( $scalar_width + 2 * $pdf->x_padding ) )
+			max( 50,
+				( $scalar_width + 2 * $pdf->x_padding ) / 2
+				+ $pdf->pointy_width
+				+ $pdf->arrowhead_length
+				)
 			)->x,
 		$arrow_start->y, # ++ ,,
 		);
