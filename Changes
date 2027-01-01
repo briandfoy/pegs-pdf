@@ -1,6 +1,6 @@
 Revision history for Perl module Pegs::PDF
 
-0.104 2026-12-21T11:26:17Z
+0.104 2027-01-01T19:16:31Z
 	* Fix GitHub #1: nested data no longer draws on top of itself.
 	Each array or hash inside an array now goes below the one
 	before it.
